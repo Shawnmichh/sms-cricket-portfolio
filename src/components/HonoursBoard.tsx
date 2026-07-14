@@ -3,7 +3,6 @@ import { motion, useReducedMotion, useMotionValue, useSpring, useTransform } fro
 import { FlipReveal } from './FlipReveal';
 import { staggerItem } from '../utils/animations';
 import { ChevronLeft, ChevronRight, Copy, Check, CheckCircle2 } from 'lucide-react';
-import { useAudio } from '../contexts/AudioContext';
 
 const honoursBoardSpotlight = false; // Feature flag for Tier 2
 
@@ -59,7 +58,7 @@ const EngravedText = ({ text, prefersReducedMotion }: { text: string, prefersRed
     <motion.div
       initial={{ clipPath: prefersReducedMotion ? 'inset(0 0% 0 0)' : 'inset(0 100% 0 0)' }}
       whileInView={{ clipPath: 'inset(0 0% 0 0)' }}
-      viewport={{ once: true, margin: "-100px" }}
+      viewport={{ once: true, margin: "0px" }}
       transition={{ duration: prefersReducedMotion ? 0 : 1.2, ease: "easeInOut" }}
       style={{ transform: "translateZ(10px)" }}
     >
@@ -87,7 +86,6 @@ function TiltCard({ item, index, prefersReducedMotion }: any) {
   const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], [6, -6]);
   const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], [-6, 6]);
 
-  const { playNote, isMuted } = useAudio();
   const [hasRevealed, setHasRevealed] = useState(false);
 
   const handleMouseMove = (e: React.MouseEvent) => {
@@ -113,12 +111,6 @@ function TiltCard({ item, index, prefersReducedMotion }: any) {
   const handleViewportEnter = () => {
     if (!hasRevealed) {
       setHasRevealed(true);
-      if (!isMuted && typeof playNote === 'function') {
-        setTimeout(() => {
-          playNote('C6', '16n');
-          setTimeout(() => playNote('E6', '8n'), 100);
-        }, index * 80);
-      }
     }
   };
 

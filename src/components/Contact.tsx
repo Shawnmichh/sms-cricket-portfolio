@@ -69,8 +69,8 @@ export function Contact() {
           </motion.div>
         </FlipReveal>
 
-        <FlipReveal delay={0.2} direction="up">
-          <div className="flex flex-wrap justify-center gap-4 md:gap-8 mb-24">
+      <FlipReveal delay={0.2} direction="up">
+          <div className="flex flex-wrap justify-center gap-4 md:gap-6 mb-24 max-w-3xl mx-auto">
             {links.map((link) => (
               <a 
                 key={link.name} 
@@ -79,13 +79,13 @@ export function Contact() {
                 rel={link.external ? "noopener noreferrer" : undefined}
                 download={link.download}
                 aria-label={link.ariaLabel}
-                className="group flex items-center gap-3 px-6 py-4 bg-base-900 border border-base-700 rounded-lg hover:border-accent hover:bg-base-800 hover:-translate-y-0.5 hover:shadow-[0_0_15px_rgba(212,160,84,0.15)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent outline-offset-2 transition-all duration-300"
+                className="group flex items-center justify-center gap-3 w-[160px] sm:w-[180px] md:w-[200px] px-6 py-4 bg-base-900 border border-base-700 rounded-lg hover:border-accent hover:bg-base-800 hover:-translate-y-0.5 hover:shadow-[0_0_15px_rgba(212,160,84,0.15)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent outline-offset-2 transition-all duration-300"
               >
-                <link.icon className="w-5 h-5 text-gray-400 group-hover:text-accent transition-colors" />
+                <link.icon className="w-5 h-5 text-gray-400 group-hover:text-accent transition-colors shrink-0" />
                 <span className="font-sans font-medium text-gray-200 group-hover:text-white transition-colors">
                   {link.name}
                 </span>
-                <ArrowUpRight className="w-4 h-4 text-gray-600 group-hover:text-accent transition-colors ml-2" />
+                <ArrowUpRight className="w-4 h-4 text-gray-600 group-hover:text-accent transition-colors shrink-0" />
               </a>
             ))}
           </div>

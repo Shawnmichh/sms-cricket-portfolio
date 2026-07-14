@@ -1,4 +1,4 @@
-import { motion, useReducedMotion, type Variants } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 
 interface ScoreboardTextProps {
   text: string;
@@ -7,56 +7,49 @@ interface ScoreboardTextProps {
 }
 
 export function ScoreboardText({ text, className = '', delay = 0 }: ScoreboardTextProps) {
-  const letters = Array.from(text);
+  const words = text.split(' ');
   const prefersReducedMotion = useReducedMotion();
 
-  const container: Variants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: prefersReducedMotion ? 0 : 0.1,
-        delayChildren: delay,
-      },
-    },
-  };
-
-  const child: Variants = {
-    hidden: { 
-      opacity: 0, 
-      rotateX: prefersReducedMotion ? 0 : 90,
-      filter: prefersReducedMotion ? "blur(0px)" : "blur(4px)"
-    },
-    visible: { 
-      opacity: 1, 
-      rotateX: 0,
-      filter: "blur(0px)",
-      transition: { 
-        type: prefersReducedMotion ? 'tween' : 'spring', 
-        stiffness: 200, 
-        damping: 12 
-      } 
-    },
-  };
+  let globalIndex = 0;
 
   return (
-    <motion.span
-      variants={container}
-      initial="hidden"
-      animate="visible"
-      className={`inline-block ${className}`}
+    <span 
+      className={`inline-flex flex-wrap justify-center gap-x-[0.3em] ${className}`} 
       style={{ perspective: 1000 }}
     >
-      {letters.map((letter, index) => (
-        <motion.span
-          key={index}
-          variants={child}
-          className="inline-block"
-          style={{ transformStyle: "preserve-3d" }}
-        >
-          {letter === ' ' ? '\u00A0' : letter}
-        </motion.span>
+      {words.map((word, wordIndex) => (
+        <span key={wordIndex} className="inline-block whitespace-nowrap">
+          {Array.from(word).map((letter, letterIndex) => {
+            const currentDelay = delay + (prefersReducedMotion ? 0 : globalIndex * 0.1);
+            globalIndex++;
+            return (
+              <motion.span
+                key={letterIndex}
+                initial={{ 
+                  opacity: 0, 
+                  rotateX: prefersReducedMotion ? 0 : 90,
+                  filter: prefersReducedMotion ? "blur(0px)" : "blur(4px)"
+                }}
+                animate={{ 
+                  opacity: 1, 
+                  rotateX: 0,
+                  filter: "blur(0px)"
+                }}
+                transition={{ 
+                  delay: currentDelay,
+                  type: prefersReducedMotion ? 'tween' : 'spring', 
+                  stiffness: 200, 
+                  damping: 12 
+                }}
+                className="inline-block"
+                style={{ transformStyle: "preserve-3d" }}
+              >
+                {letter}
+              </motion.span>
+            );
+          })}
+        </span>
       ))}
-    </motion.span>
+    </span>
   );
 }
